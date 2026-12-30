@@ -18,7 +18,7 @@ export function AboutSection({ profile }: AboutSectionProps) {
               <ThumbnailImage
                 src={profile.portraitUrl}
                 alt={profile.portraitAlt}
-                className="h-full w-full object-cover object-center grayscale contrast-105"
+                className="h-full w-full object-cover object-center"
               />
             </div>
             <p className="mt-3 text-xs text-neutral-600">{profile.location}</p>
