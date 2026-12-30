@@ -1,0 +1,6 @@
+{
+  "name": "Alex Rivera — YouTube Thumbnail Artist",
+  "description": "A strictly black-and-white minimal portfolio showcasing full-color, high-contrast split-screen YouTube thumbnails.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
