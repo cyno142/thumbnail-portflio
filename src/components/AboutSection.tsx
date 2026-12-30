@@ -14,11 +14,11 @@ export function AboutSection({ profile }: AboutSectionProps) {
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <div className="aspect-[3/4] w-full overflow-hidden bg-neutral-950">
+            <div className="aspect-square w-full overflow-hidden bg-neutral-950">
               <ThumbnailImage
                 src={profile.portraitUrl}
                 alt={profile.portraitAlt}
-                className="h-full w-full object-cover object-top grayscale contrast-105"
+                className="h-full w-full object-cover object-center grayscale contrast-105"
               />
             </div>
             <p className="mt-3 text-xs text-neutral-600">{profile.location}</p>

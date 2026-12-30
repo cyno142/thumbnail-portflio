@@ -5,7 +5,6 @@
 
 import { useMemo, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
-import { AddThumbnailModal } from './components/AddThumbnailModal';
 import { ContactSection } from './components/ContactSection';
 import { HeroSection } from './components/HeroSection';
 import { HireModal } from './components/HireModal';
@@ -14,41 +13,12 @@ import { ThumbnailLightbox } from './components/ThumbnailLightbox';
 import { WorkSection } from './components/WorkSection';
 import { ARTIST_PROFILE } from './data/profile';
 import { DEFAULT_THUMBNAILS } from './data/thumbnails';
-import { ThumbnailCategory, ThumbnailItem } from './types/portfolio';
-
-const STORAGE_KEY = 'thumbnail_portfolio_custom_items_v1';
-
-function loadCustomThumbnails(): ThumbnailItem[] {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (item): item is ThumbnailItem =>
-        item &&
-        typeof item.id === 'string' &&
-        typeof item.title === 'string' &&
-        typeof item.imageUrl === 'string'
-    );
-  } catch {
-    return [];
-  }
-}
+import { ThumbnailCategory } from './types/portfolio';
 
 export default function App() {
-  const [customThumbnails, setCustomThumbnails] = useState<ThumbnailItem[]>(() =>
-    loadCustomThumbnails()
-  );
   const [activeFilter, setActiveFilter] = useState<'All' | ThumbnailCategory>('All');
   const [lightboxId, setLightboxId] = useState<string | null>(null);
   const [isHireOpen, setIsHireOpen] = useState(false);
-  const [isAddOpen, setIsAddOpen] = useState(false);
-
-  const allThumbnails = useMemo(
-    () => [...customThumbnails, ...DEFAULT_THUMBNAILS],
-    [customThumbnails]
-  );
 
   const featuredThumbnail = useMemo(
     () => DEFAULT_THUMBNAILS.find((item) => item.featured) ?? DEFAULT_THUMBNAILS[0],
@@ -57,34 +27,8 @@ export default function App() {
 
   const lightboxIndex = useMemo(() => {
     if (!lightboxId) return -1;
-    return allThumbnails.findIndex((item) => item.id === lightboxId);
-  }, [allThumbnails, lightboxId]);
-
-  const handleAddThumbnail = (item: ThumbnailItem): { ok: boolean; error?: string } => {
-    const updated = [item, ...customThumbnails];
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    } catch {
-      return {
-        ok: false,
-        error: 'Image is too large for browser storage. Try a smaller file or an image URL.',
-      };
-    }
-    setCustomThumbnails(updated);
-    setActiveFilter('All');
-    return { ok: true };
-  };
-
-  const handleDeleteCustom = (id: string) => {
-    const updated = customThumbnails.filter((item) => item.id !== id);
-    setCustomThumbnails(updated);
-    setLightboxId(null);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    } catch {
-      // Ignore storage write errors on delete
-    }
-  };
+    return DEFAULT_THUMBNAILS.findIndex((item) => item.id === lightboxId);
+  }, [lightboxId]);
 
   return (
     <div className="min-h-screen bg-white text-neutral-950">
@@ -98,11 +42,10 @@ export default function App() {
         />
 
         <WorkSection
-          thumbnails={allThumbnails}
+          thumbnails={DEFAULT_THUMBNAILS}
           activeFilter={activeFilter}
           onFilterChange={setActiveFilter}
           onSelectThumbnail={(item) => setLightboxId(item.id)}
-          onAddClick={() => setIsAddOpen(true)}
         />
 
         <AboutSection profile={ARTIST_PROFILE} />
@@ -112,14 +55,13 @@ export default function App() {
 
       {lightboxIndex >= 0 && (
         <ThumbnailLightbox
-          items={allThumbnails}
+          items={DEFAULT_THUMBNAILS}
           activeIndex={lightboxIndex}
           onClose={() => setLightboxId(null)}
           onNavigate={(index) => {
-            const target = allThumbnails[index];
+            const target = DEFAULT_THUMBNAILS[index];
             if (target) setLightboxId(target.id);
           }}
-          onDeleteCustom={handleDeleteCustom}
         />
       )}
 
@@ -128,13 +70,6 @@ export default function App() {
           recipientEmail={ARTIST_PROFILE.email}
           artistName={ARTIST_PROFILE.name}
           onClose={() => setIsHireOpen(false)}
-        />
-      )}
-
-      {isAddOpen && (
-        <AddThumbnailModal
-          onAdd={handleAddThumbnail}
-          onClose={() => setIsAddOpen(false)}
         />
       )}
     </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Check, Copy } from 'lucide-react';
+import { Check, Copy } from 'lucide-react';
 import { ArtistProfile } from '../types/portfolio';
 
 interface ContactSectionProps {
@@ -76,28 +76,7 @@ export function ContactSection({ profile, onHireClick }: ContactSectionProps) {
           </div>
         </div>
 
-        <div className="mt-16 grid grid-cols-2 gap-6 border-t border-neutral-800 pt-10 sm:grid-cols-4">
-          {profile.socials.map((social) => (
-            <a
-              key={social.label}
-              href={social.href}
-              target="_blank"
-              rel="noreferrer"
-              className="group flex flex-col gap-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-            >
-              <span className="inline-flex items-center gap-1 text-sm font-medium text-white transition-opacity group-hover:opacity-75">
-                {social.label}
-                <ArrowUpRight
-                  className="h-3.5 w-3.5 text-neutral-500 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
-                  aria-hidden="true"
-                />
-              </span>
-              <span className="truncate text-xs text-neutral-400">{social.handle}</span>
-            </a>
-          ))}
-        </div>
-
-        <div className="mt-14 flex flex-col gap-4 border-t border-neutral-800 pt-8 text-xs text-neutral-400 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col gap-4 border-t border-neutral-800 pt-8 text-xs text-neutral-400 sm:flex-row sm:items-center sm:justify-between">
           <p className="tabular-nums">
             © {new Date().getFullYear()} {profile.name}. All rights reserved.
           </p>

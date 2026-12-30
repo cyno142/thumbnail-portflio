@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Trash2, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { ThumbnailItem } from '../types/portfolio';
 import { ThumbnailImage } from './ThumbnailImage';
 
@@ -8,7 +8,6 @@ interface ThumbnailLightboxProps {
   activeIndex: number;
   onClose: () => void;
   onNavigate: (nextIndex: number) => void;
-  onDeleteCustom: (id: string) => void;
 }
 
 export function ThumbnailLightbox({
@@ -16,7 +15,6 @@ export function ThumbnailLightbox({
   activeIndex,
   onClose,
   onNavigate,
-  onDeleteCustom,
 }: ThumbnailLightboxProps) {
   const item = items[activeIndex];
   const canNavigate = items.length > 1;
@@ -128,16 +126,6 @@ export function ThumbnailLightbox({
           )}
         </div>
 
-        {item.isCustom && (
-          <button
-            type="button"
-            onClick={() => onDeleteCustom(item.id)}
-            className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 whitespace-nowrap shrink-0 border border-neutral-700 px-4 py-2 text-xs font-medium text-neutral-200 transition-colors hover:border-white hover:bg-white hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Remove</span>
-          </button>
-        )}
       </div>
     </div>
   );

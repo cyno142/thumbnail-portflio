@@ -1,4 +1,4 @@
-export type ThumbnailCategory = 'Storytelling' | 'Fitness' | 'Creator';
+export type ThumbnailCategory = 'Storytelling' | 'History' | 'Fitness';
 
 export interface ThumbnailItem {
   id: string;
@@ -9,13 +9,6 @@ export interface ThumbnailItem {
   imageUrl: string;
   notes: string;
   featured?: boolean;
-  isCustom?: boolean;
-}
-
-export interface SocialLink {
-  label: string;
-  handle: string;
-  href: string;
 }
 
 export interface ApproachItem {
@@ -40,5 +33,4 @@ export interface ArtistProfile {
   bio: string[];
   stats: StatItem[];
   approach: ApproachItem[];
-  socials: SocialLink[];
 }

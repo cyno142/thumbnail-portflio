@@ -7,7 +7,7 @@ import { ThumbnailItem } from '../types/portfolio';
  *   id: 'unique-slug',
  *   title: 'Your Thumbnail Title',
  *   channel: 'Client Channel Name',
- *   category: 'Storytelling', // 'Storytelling' | 'Fitness' | 'Creator'
+ *   category: 'Storytelling', // 'Storytelling' | 'History' | 'Fitness'
  *   year: '2026',
  *   imageUrl: '/path-to-your-image.jpg',
  *   notes: 'Short sentence on the visual hook and lighting approach.',
@@ -15,8 +15,8 @@ import { ThumbnailItem } from '../types/portfolio';
  */
 export const DEFAULT_THUMBNAILS: ThumbnailItem[] = [
   {
-    id: 'stretching-vs-do-this',
-    title: 'Stretching vs. Do This',
+    id: 'why-stretching-fails-after-60',
+    title: 'Why Stretching Fails After 60',
     channel: 'HT Physio',
     category: 'Fitness',
     year: '2026',
@@ -56,13 +56,13 @@ export const DEFAULT_THUMBNAILS: ThumbnailItem[] = [
       'Clean off-white editorial frame combining blurred crimson "WHY" display lettering, sharp letterform negative-space cutouts, and a forward-reaching portrait.',
   },
   {
-    id: 'zero-views-vs-one-million',
-    title: '0 Views vs. 1M Views',
-    channel: 'YouTube Strategy Placeholder',
-    category: 'Creator',
-    year: '2025',
-    imageUrl: '/src/assets/images/thumb_split_money_1798574416169.jpg',
+    id: 'the-worst-year-in-human-history',
+    title: 'The Worst Year in Human History',
+    channel: 'History Channel',
+    category: 'History',
+    year: '2026',
+    imageUrl: '/assets/aistudio/1798646991688_b3fa7a74.jpg',
     notes:
-      'Emotional before-and-after contrast using sharp white subject stroke, falling red trend arrows, and a calm studio portrait framed by upward momentum lines.',
+      'Layered papercut diorama carving "536" into billowing ash clouds and classical engraved battle scenes with warm volcanic glow and dramatic depth.',
   },
 ];
