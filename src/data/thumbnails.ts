@@ -56,13 +56,23 @@ export const DEFAULT_THUMBNAILS: ThumbnailItem[] = [
       'Clean off-white editorial frame combining blurred crimson "WHY" display lettering, sharp letterform negative-space cutouts, and a forward-reaching portrait.',
   },
   {
-    id: 'the-worst-year-in-human-history',
-    title: 'The Worst Year in Human History',
+    id: 'how-one-man-conquered-the-world',
+    title: 'How one man conquered the world.',
     channel: 'History Channel',
     category: 'History',
     year: '2026',
-    imageUrl: '/assets/aistudio/1798646991688_b3fa7a74.jpg',
+    imageUrl: '/assets/aistudio/1798736196251_ef57398b.jpg',
     notes:
-      'Layered papercut diorama carving "536" into billowing ash clouds and classical engraved battle scenes with warm volcanic glow and dramatic depth.',
+      'Textured off-white paper backdrop featuring bold crimson "GENGHIS KHAN" display lettering behind a detailed mounted warrior and falcon illustration.',
+  },
+  {
+    id: 'the-psychology-of-someone-who-wont-quit',
+    title: "The Psychology of Someone Who Won't Quit",
+    channel: 'Documentary Channel',
+    category: 'Storytelling',
+    year: '2026',
+    imageUrl: '/assets/aistudio/1798736196274_08e25048.jpg',
+    notes:
+      'Dramatic black framing with massive 3D perspective "UNBROKEN" typography and a dynamic high-kick character illustration breaking across the foreground.',
   },
 ];

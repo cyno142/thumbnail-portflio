@@ -113,6 +113,11 @@ export function WorkSection({
             </button>
           </div>
         )}
+        <p className="mt-14 max-w-2xl border-t border-neutral-200 pt-6 text-xs leading-relaxed text-neutral-500">
+          <span className="font-semibold text-neutral-950">Disclaimer:</span> I do not own the
+          artwork featured on this site, and none of these projects were commissioned. All pieces
+          belong to their original owners and are used solely as a preview of what I can do.
+        </p>
       </div>
     </section>
   );
